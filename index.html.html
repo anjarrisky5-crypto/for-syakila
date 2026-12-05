@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Syakila Kirani</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background: radial-gradient(circle at 50% 30%, #3a3a4a, #0a0a12 75%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  h1{ color:white; font-size:16px; letter-spacing:2px; margin-bottom:15px; text-align:center; }
+  h1 span{ color:#ffd76e; }
+
+  /* BUKU - UDAH DIFIX BIAR GAK BERANTAKAN */
+  .book{
+    width:760px; max-width:92vw; height:500px;
+    position:relative; perspective:2000px;
+  }
+  .page{
+    position:absolute; top:0; left:50%; width:50%; height:100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+    cursor:pointer;
+  }
+  .page .front, .page .back{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:22px; overflow:hidden;
+  }
+  .page .back{ transform: rotateY(180deg); }
+  .page.flipped{ transform: rotateY(-180deg); }
+
+  .dark{ background:#1e1e28; color:white; }
+  .light{ background:#f5f5f0; color:#222; }
+  .blue{ background:#8ecdf5; color:#222; }
+  .pink{ background:#f7a8b8; color:#222; }
+  .cover-page{ background:#2a2a35; color:white; }
+
+  .circle{
+    width:250px; height:250px; border-radius:50%; background:#111;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; letter-spacing:3px; color:white; text-align:center; line-height:1.3;
+    box-shadow: 0 0 0 10px #333;
+  }
+  .cover-hint{ margin-top:20px; color:#aaa; font-size:13px; animation: blink 1.2s infinite; }
+  @keyframes blink{ 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .text{ font-size:25px; font-weight:800; text-align:center; line-height:1.35; z-index:2; position:relative; }
+  .sub{ font-size:13px; margin-top:10px; opacity:.7; text-align:center; z-index:2; }
+  .photo{
+    width:90%; height:80%; object-fit:cover; border-radius:12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.4); background:#ddd;
+  }
+
+  /* EFEK */
+  .sun-bg{ background: linear-gradient(180deg, #fff7c9, #ffe9a8, #ffcf6e); color:#5a3a00; }
+  .sun{ width:85px; height:85px; background:#ffcf3f; border-radius:50%; box-shadow: 0 0 0 15px rgba(255,207,63,.35), 0 0 60px 20px rgba(255,207,63,.6); margin-bottom:16px; animation: sunPulse 2s infinite; }
+  @keyframes sunPulse{ 0%,100%{ transform:scale(1)} 50%{ transform:scale(1.12)} }
+
+  .moon-bg{ background: linear-gradient(180deg, #0a0f2e, #1a234a); color:white; }
+  .moon{ width:75px; height:75px; border-radius:50%; background:#f5f5d0; box-shadow: 0 0 40px 10px rgba(245,245,208,.7); position:relative; margin-bottom:16px; animation: float 3s ease-in-out infinite; }
+  .moon::after{ content:""; position:absolute; width:65px; height:65px; border-radius:50%; background:#1a234a; right:-18px; top:-5px; }
+  @keyframes float{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-10px)} }
+
+  .ocean-bg{ background: linear-gradient(180deg, #a8e6ff, #4ac3ff, #1a8cff); color:white; }
+  .waves{ position:absolute; bottom:0; left:0; width:100%; height:70px; display:flex; }
+  .wave{ flex:1; background:#fff; opacity:.35; border-radius:50% 50% 0 0; animation: waveMove 2.5s infinite; }
+  @keyframes waveMove{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-12px)} }
+
+  .without-bg{ background: radial-gradient(circle, #2a2a3a, #0a0a12); color:white; }
+  .heart-broken{ font-size:48px; margin-bottom:10px; animation: heartbeat 1.2s infinite; }
+  @keyframes heartbeat{ 0%,100%{ transform:scale(1)} 25%{ transform:scale(1.15)} }
+
+  .light-bg{ background: radial-gradient(circle at 50% 60%, #fff9c4, #2a2a1a 55%, #0a0a12); color:white; }
+  .lamp{ width:55px; height:55px; background:#fff9a8; border-radius:50%; box-shadow: 0 0 50px 25px rgba(255,249,168,.9); margin-bottom:16px; }
+
+  .controls{ display:flex; gap:12px; margin-top:16px; }
+  button{ background:white; border:none; padding:10px 22px; border-radius:20px; font-weight:700; cursor:pointer; }
+  button:disabled{ opacity:.4; }
+  #page-num{ color:white; align-self:center; font-size:14px; }
+</style>
+</head>
+<body>
+
+<h1>FOR <span>SYAKILA KIRANI</span> - KLIK BUKU BUAT FLIP →</h1>
+
+<div class="book" id="book">
+  <div class="page" style="z-index:7">
+    <div class="front cover-page">
+      <div class="circle">Syakila<br>Kirani</div>
+      <div class="cover-hint">✦ klik untuk membuka ✦</div>
+    </div>
+    <div class="back sun-bg">
+      <div class="sun"></div>
+      <div class="text">You're the sun</div>
+      <div class="sub">halaman 1 - untuk Syakila Kirani ☀️</div>
+    </div>
+  </div>
+
+  <div class="page" style="z-index:6">
+    <div class="front blue"><img class="photo" src="./foto1.jpg.jpeg" alt=""></div>
+    <div class="back moon-bg">
+      <div class="moon"></div>
+      <div class="text">to the moon</div>
+      <div class="sub">halaman 2 🌙</div>
+    </div>
+  </div>
+
+  <div class="page" style="z-index:5">
+    <div class="front dark"><img class="photo" src="./foto2.jpg.jpeg" alt=""></div>
+    <div class="back ocean-bg">
+      <div class="text">You're my ocean,<br>painted blue</div>
+      <div class="sub">halaman 3 🌊</div>
+      <div class="waves"><div class="wave"></div><div class="wave"></div><div class="wave"></div></div>
+    </div>
+  </div>
+
+  <div class="page" style="z-index:4">
+    <div class="front light"><img class="photo" src="./foto3.jpg.jpeg" alt=""></div>
+    <div class="back without-bg">
+      <div class="heart-broken">💔</div>
+      <div class="text">You, I'm nothing<br>without you<br><span style="font-size:15px; opacity:.8;">(without you, without you)</span></div>
+      <div class="sub">halaman 4</div>
+    </div>
+  </div>
+
+  <div class="page" style="z-index:3">
+    <div class="front blue"><img class="photo" src="./foto4.jpg.jpeg" alt=""></div>
+    <div class="back light-bg">
+      <div class="lamp"></div>
+      <div class="text">You're the light<br>in the dark</div>
+      <div class="sub">halaman 5 ✨</div>
+    </div>
+  </div>
+
+  <div class="page" style="z-index:2">
+    <div class="front pink"><img class="photo" src="./foto5.jpg.jpeg" alt=""></div>
+    <div class="back dark">
+      <div class="text">Terima kasih<br>Syakila Kirani<br>sudah bertahan<br>sejauh ini 💛</div>
+      <div class="sub">- untukmu -</div>
+    </div>
+  </div>
+
+  <div class="page" style="z-index:1">
+    <div class="front cover-page">
+      <div class="circle" style="width:170px;height:170px;font-size:16px">THE<br>END</div>
+    </div>
+    <div class="back cover-page"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="prev" disabled>← Prev</button>
+  <span id="page-num">Cover</span>
+  <button id="next">Next →</button>
+</div>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  let current = 0;
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const pageNum = document.getElementById('page-num');
+  function update(){
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === pages.length;
+    pageNum.textContent = current === 0 ? 'Cover - Syakila Kirani' : current === pages.length ? 'End' : 'Halaman ' + current + ' / ' + (pages.length-1);
+    pages.forEach((p, i) => {
+      if(i < current) p.style.zIndex = i+1;
+      else p.style.zIndex = pages.length - i;
+    });
+  }
+  function next(){
+    if(current < pages.length){ pages[current].classList.add('flipped'); current++; update(); }
+  }
+  function prev(){
+    if(current > 0){ current--; pages[current].classList.remove('flipped'); update(); }
+  }
+  nextBtn.addEventListener('click', (e)=>{ e.stopPropagation(); next(); });
+  prevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); prev(); });
+  document.getElementById('book').addEventListener('click', next);
+  update();
+</script>
+</body>
+</html>
